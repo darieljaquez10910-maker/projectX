@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity Awareness Quiz</title>
+
+<style>
+:root {
+  --navy:#123b5d;
+  --blue:#176b91;
+  --dark-blue:#0d4d6a;
+  --light-blue:#e8f4f8;
+  --background:#eef3f7;
+  --text:#17212b;
+  --border:#b7c8d2;
+  --white:#fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+header,
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  margin-bottom: 24px;
+  padding: 34px;
+}
+
+header {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: white;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+header p {
+  margin: 0;
+}
+
+h2 {
+  color: var(--navy);
+  margin-top: 0;
+}
+
+h3 {
+  color: var(--blue);
+  margin-top: 28px;
+  margin-bottom: 8px;
+}
+
+ul {
+  padding-left: 28px;
+}
+
+li {
+  margin-bottom: 9px;
+}
+
+button {
+  background: var(--blue);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 8px 6px 8px 0;
+  padding: 13px 20px;
+}
+
+button:hover {
+  background: var(--dark-blue);
+}
+
+button:focus {
+  outline: 3px solid #ffcc66;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .85;
+}
+
+#quiz,
+#result {
+  display: none;
+}
+
+#progress {
+  color: #526b79;
+  font-weight: bold;
+}
+
+#question {
+  font-size: 1.6rem;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  background: #f4f7f9;
+  border: 2px solid var(--border);
+  color: var(--text);
+  text-align: left;
+}
+
+.answer:hover {
+  background: var(--light-blue);
+  border-color: var(--blue);
+}
+
+.answer.correct {
+  background: #b7efc5;
+  border-color: #218838;
+  color: #145c25;
+}
+
+.answer.wrong {
+  background: #f7b8b8;
+  border-color: #c62828;
+  color: #7f1111;
+}
+
+#feedback {
+  background: #f5f8fa;
+  border-left: 6px solid var(--blue);
+  border-radius: 4px;
+  margin-top: 22px;
+  padding: 16px;
+}
+
+.message {
+  background: var(--light-blue);
+  border-left: 6px solid var(--blue);
+  border-radius: 8px;
+  margin: 20px 0;
+  padding: 18px;
+}
+
+footer {
+  color: #526b79;
+  font-size: .9rem;
+  padding: 10px;
+  text-align: center;
+}
+
+@media (max-width:600px) {
+  body {
+    padding: 12px;
+    font-size: 17px;
+  }
+
+  header,
+  .card {
+    padding: 22px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>Cybersecurity Awareness Quiz for People 40+</h1>
+  <p>Build practical skills to stay safer online.</p>
+</header>
+
+<section id="learning" class="card">
+  <h2>Learning Center</h2>
+
+  <p>
+    Cybersecurity means protecting your devices, accounts, personal information,
+    and finances from online threats.
+  </p>
+
+  <h3>Strong Passwords</h3>
+  <ul>
+    <li>Use passwords that are at least 12 characters long.</li>
+    <li>Use a different password for every important account.</li>
+    <li>Avoid names, birthdays, addresses, and common words.</li>
+    <li>Use a trusted password manager.</li>
+  </ul>
+
+  <h3>Phishing</h3>
+  <ul>
+    <li>Phishing messages pretend to come from trusted people or organisations.</li>
+    <li>They may ask for passwords, money, security codes, or personal information.</li>
+    <li>Do not click suspicious links or open unexpected attachments.</li>
+    <li>Contact organisations through official websites or phone numbers.</li>
+  </ul>
+
+  <h3>Malware and Ransomware</h3>
+  <ul>
+    <li>Malware is harmful software that can damage devices or steal information.</li>
+    <li>Ransomware can lock files and demand payment.</li>
+    <li>Download software only from trusted websites and official app stores.</li>
+    <li>Keep your operating system and applications updated.</li>
+    <li>Maintain regular backups of important files.</li>
+  </ul>
+
+  <h3>Encryption and MFA</h3>
+  <ul>
+    <li>Encryption changes readable information into coded information.</li>
+    <li>Multi-factor authentication requires two or more forms of verification.</li>
+    <li>MFA provides extra protection if someone discovers your password.</li>
+  </ul>
+
+  <h3>Artificial Intelligence and Scams</h3>
+  <ul>
+    <li>AI can answer questions, recognise patterns, translate languages, and create content.</li>
+    <li>AI can make mistakes, so verify important information.</li>
+    <li>Never enter passwords, financial details, medical information, or other confidential data into an AI tool.</li>
+    <li>Criminals can use AI to create convincing emails, voices, images, and videos.</li>
+    <li>Verify unusual requests through a trusted method.</li>
+  </ul>
+
+  <h3>Privacy and Backups</h3>
+  <ul>
+    <li>Protect passwords, identification numbers, bank details, addresses, and private photographs.</li>
+    <li>Review privacy settings on social media and online services.</li>
+    <li>Keep backups separate from your main device whenever possible.</li>
+  </ul>
+
+  <button onclick="startQuiz()">Start Quiz</button>
+
+  <button id="returnToQuizButton"
+          onclick="returnToQuiz()"
+          style="display:none;">
+    Return to Quiz
+  </button>
+</section>
+
+<section id="quiz" class="card">
+  <p id="progress"></p>
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+  <p id="feedback" aria-live="polite"></p>
+
+  <button onclick="showLearningFromQuiz()">
+    Review Learning Center
+  </button>
+
+  <button id="nextButton"
+          onclick="nextQuestion()"
+          style="display:none;">
+    Next Question
+  </button>
+</section>
+
+<section id="result" class="card">
+  <h2>Quiz Complete!</h2>
+  <p id="score"></p>
+  <div id="finalMessage" class="message"></div>
+
+  <button onclick="restartQuiz()">Play Again</button>
+  <button onclick="showLearning()">Review Learning</button>
+</section>
+
+<footer>
+  Learn, verify, and think before you click.
+</footer>
+
+</div>
+
+<script>
+const questionBank = [
+  {
+    question: "What should a strong password contain?",
+    answers: [
+      "Only lowercase letters",
+      "Your name and birthday",
+      "At least 12 characters with letters, numbers, and symbols",
+      "One short word"
+    ],
+    correct: 2,
+    explanation: "Strong passwords are long, unique, and difficult to guess."
+  },
+  {
+    question: "Why should you avoid using the same password everywhere?",
+    answers: [
+      "It slows your computer",
+      "One stolen password could open several accounts",
+      "Websites do not allow it",
+      "It uses too much internet"
+    ],
+    correct: 1,
+    explanation: "If one account is hacked, criminals may try that password on your other accounts."
+  },
+  {
+    question: "What is phishing?",
+    answers: [
+      "A computer game",
+      "A fake message designed to steal information",
+      "A backup",
+      "A software update"
+    ],
+    correct: 1,
+    explanation: "Phishing messages pretend to be trustworthy and try to steal information."
+  },
+  {
+    question: "What is the safest response to a suspicious email?",
+    answers: [
+      "Click its link",
+      "Reply with your password",
+      "Verify the sender through an official website",
+      "Forward it to everyone"
+    ],
+    correct: 2,
+    explanation: "Do not use links or phone numbers included in suspicious messages."
+  },
+  {
+    question: "What is malware?",
+    answers: [
+      "Helpful software",
+      "A computer screen",
+      "Harmful software designed to damage or steal information",
+      "A password"
+    ],
+    correct: 2,
+    explanation: "Malware includes viruses, spyware, worms, and ransomware."
+  },
+  {
+    question: "What is ransomware?",
+    answers: [
+      "Software that locks files and demands payment",
+      "A web browser",
+      "A keyboard",
+      "A backup system"
+    ],
+    correct: 0,
+    explanation: "Ransomware locks or encrypts files and demands payment."
+  },
+  {
+    question: "What does a firewall do?",
+    answers: [
+      "Deletes files",
+      "Filters network traffic",
+      "Creates passwords",
+      "Charges devices"
+    ],
+    correct: 1,
+    explanation: "A firewall checks network connections and can block dangerous traffic."
+  },
+  {
+    question: "What is encryption?",
+    answers: [
+      "Deleting information",
+      "Changing data into coded information",
+      "Posting information",
+      "Copying a file"
+    ],
+    correct: 1,
+    explanation: "Encryption scrambles data so only authorised people can read it."
+  },
+  {
+    question: "What does MFA provide?",
+    answers: [
+      "An extra layer of security",
+      "Free internet",
+      "An automatic backup",
+      "A faster computer"
+    ],
+    correct: 0,
+    explanation: "MFA uses two or more forms of verification."
+  },
+  {
+    question: "What is artificial intelligence?",
+    answers: [
+      "A computer system that can perform tasks requiring human-like thinking",
+      "A computer virus",
+      "A type of password",
+      "A replacement for the internet"
+    ],
+    correct: 0,
+    explanation: "AI can recognise patterns, answer questions, translate languages, and create content."
+  },
+  {
+    question: "Why should you avoid entering private information into an AI tool?",
+    answers: [
+      "AI cannot display text",
+      "Private information could be stored, shared, or misused",
+      "AI tools only work offline",
+      "It makes the computer run faster"
+    ],
+    correct: 1,
+    explanation: "Never enter passwords, financial details, medical information, or other confidential information."
+  },
+  {
+    question: "Why should AI-generated information be checked?",
+    answers: [
+      "AI can sometimes produce incorrect information",
+      "AI never provides answers",
+      "Checking information damages the computer",
+      "AI only works with photographs"
+    ],
+    correct: 0,
+    explanation: "AI can make mistakes, so verify important information using reliable sources."
+  },
+  {
+    question: "How can criminals use AI in scams?",
+    answers: [
+      "To create convincing messages, voices, images, and videos",
+      "To guarantee websites are safe",
+      "To prevent all cyberattacks",
+      "To automatically protect every account"
+    ],
+    correct: 0,
+    explanation: "Criminals can use AI to make scams appear more realistic."
+  },
+  {
+    question: "What is a deepfake?",
+    answers: [
+      "A computer backup",
+      "Fake or altered audio, video, or images created using technology",
+      "A secure password",
+      "A software update"
+    ],
+    correct: 1,
+    explanation: "Deepfakes can make it appear that a person said or did something when they did not."
+  },
+  {
+    question: "What should you do if someone urgently requests money using a voice message?",
+    answers: [
+      "Send the money immediately",
+      "Share the message publicly",
+      "Contact the person through a trusted method to verify the request",
+      "Give them your password"
+    ],
+    correct: 2,
+    explanation: "AI can imitate voices. Verify unusual requests independently."
+  },
+  {
+    question: "Which is a warning sign of an AI-powered scam?",
+    answers: [
+      "A routine reminder from a trusted service",
+      "An urgent request for money or private information",
+      "A normal software update",
+      "A message you expected"
+    ],
+    correct: 1,
+    explanation: "Urgency and requests for money or private information are common warning signs."
+  },
+  {
+    question: "What is a backup?",
+    answers: [
+      "An extra copy of important data",
+      "A virus",
+      "A suspicious email",
+      "A password"
+    ],
+    correct: 0,
+    explanation: "Backups help restore files after deletion, device failure, or ransomware."
+  },
+  {
+    question: "What should you do with an unknown attachment?",
+    answers: [
+      "Open it immediately",
+      "Turn off antivirus software",
+      "Verify it before opening it",
+      "Upload it publicly"
+    ],
+    correct: 2,
+    explanation: "Unknown attachments may contain malware."
+  },
+  {
+    question: "What does HTTPS usually indicate?",
+    answers: [
+      "The connection is encrypted",
+      "The website is always honest",
+      "The computer has a virus",
+      "There is no connection"
+    ],
+    correct: 0,
+    explanation: "HTTPS usually encrypts the connection, but you should still check the web address."
+  },
+  {
+    question: "What should you do if your account is hacked?",
+    answers: [
+      "Ignore it",
+      "Change the password, enable MFA, and report it",
+      "Give the attacker more information",
+      "Reuse the same password"
+    ],
+    correct: 1,
+    explanation: "Change the password, sign out of other sessions, enable MFA, and report the problem."
+  }
+];
+
+let questions = [];
+let currentQuestion = 0;
+let points = 0;
+
+function shuffle(array) {
+  return array.sort(() => Math.random() - 0.5);
+}
+
+function startQuiz() {
+  questions = questionBank.map(item => ({
+    question: item.question,
+    answers: shuffle(item.answers.map((text, index) => ({
+      text,
+      correct: index === item.correct
+    }))),
+    explanation: item.explanation
+  }));
+
+  currentQuestion = 0;
+  points = 0;
+
+  document.getElementById("learning").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+  document.getElementById("returnToQuizButton").style.display = "none";
+
+  showQuestion();
+  window.scrollTo(0, 0);
+}
+
+function showQuestion() {
+  const item = questions[currentQuestion];
+
+  document.getElementById("progress").textContent =
+    `Question ${currentQuestion + 1} of ${questions.length}`;
+
+  document.getElementById("question").textContent = item.question;
+
+  const answerBox = document.getElementById("answers");
+  answerBox.innerHTML = "";
+
+  item.answers.forEach(answer => {
+    const button = document.createElement("button");
+
+    button.className = "answer";
+    button.textContent = answer.text;
+    button.onclick = () => checkAnswer(answer.correct, button);
+
+    answerBox.appendChild(button);
+  });
+
+  document.getElementById("feedback").innerHTML = "";
+  document.getElementById("nextButton").style.display = "none";
+}
+
+function checkAnswer(isCorrect, selectedButton) {
+  document.querySelectorAll(".answer").forEach(button => {
+    button.disabled = true;
+  });
+
+  selectedButton.classList.add(isCorrect ? "correct" : "wrong");
+
+  const item = questions[currentQuestion];
+  const feedback = document.getElementById("feedback");
+
+  if (isCorrect) {
+    points++;
+    feedback.innerHTML = `<b>Correct!</b><br>${item.explanation}`;
+  } else {
+    const correctAnswer = item.answers.find(answer => answer.correct);
+
+    feedback.innerHTML = `
+      <b>Not quite.</b><br>
+      The correct answer is: <b>${correctAnswer.text}</b><br>
+      ${item.explanation}
+    `;
+  }
+
+  document.getElementById("nextButton").style.display = "inline-block";
+}
+
+function nextQuestion() {
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    finishQuiz();
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function showLearningFromQuiz() {
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("learning").style.display = "block";
+  document.getElementById("returnToQuizButton").style.display = "inline-block";
+
+  window.scrollTo(0, 0);
+}
+
+function returnToQuiz() {
+  document.getElementById("learning").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+  document.getElementById("returnToQuizButton").style.display = "none";
+
+  window.scrollTo(0, 0);
+}
+
+function finishQuiz() {
+  const percentage = Math.round((points / questions.length) * 100);
+  let message;
+
+  if (percentage >= 90) {
+    message = "Excellent work! You have a very strong understanding of cybersecurity.";
+  } else if (percentage >= 70) {
+    message = "Great job! You understand many important online safety habits.";
+  } else if (percentage >= 50) {
+    message = "Good effort! Review the Learning Center to improve.";
+  } else {
+    message = "Keep practising! Review the Learning Center and try again.";
+  }
+
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("score").innerHTML =
+    "You got <b>" + points + "</b> out of <b>" +
+    questions.length + "</b> correct (" + percentage + "%).";
+
+  document.getElementById("finalMessage").textContent = message;
+}
+</script>
+
+</body>
+</html>
